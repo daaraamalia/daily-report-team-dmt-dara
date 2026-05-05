@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Performance Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        .hc-red { background-color: #ed1c24; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+        .section-title { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: #94a3b8; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 16px; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div id="app" class="max-w-md mx-auto">
+    <!-- VIEW 1: INPUT -->
+    <div id="view-report" class="block">
+        <header class="mb-6 text-center">
+            <h1 class="text-2xl font-black tracking-tight text-slate-900 uppercase">Input Daily Report</h1>
+            <p class="text-slate-500 font-medium text-xs">Full Metrics & WhatsApp Report</p>
+        </header>
+
+        <div class="bg-white rounded-[2rem] p-6 card-shadow border border-slate-200 space-y-4">
+            <div>
+                <label class="block text-[10px] font-black text-slate-400 uppercase mb-1 ml-1">Nama SA</label>
+                <select id="rep-name" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold" onchange="syncSA()">
+                    <option value="">-- Pilih Nama --</option>
+                    <option value="Aenun Najiroh" data-vin="M3" data-vol="80000000" data-vas="12000000" data-sai="600000" data-pl="50000" data-dd="3" data-nc="5">Aenun Najiroh (M3)</option>
+                    <option value="Alam Kurnia" data-vin="M12+" data-vol="150000000" data-vas="22500000" data-sai="1500000" data-pl="100000" data-dd="7" data-nc="13">Alam Kurnia (M12+)</option>
+                    <option value="Alif Fadillah Harahap" data-vin="M11" data-vol="200000000" data-vas="30000000" data-sai="1000000" data-pl="100000" data-dd="7" data-nc="10">Alif Fadillah Harahap (M11)</option>
+                    <option value="Bambang Hermanto" data-vin="M4" data-vol="100000000" data-vas="15000000" data-sai="900000" data-pl="50000" data-dd="5" data-nc="6">Bambang Hermanto (M4)</option>
+                    <option value="Dava Azmy Muzaky" data-vin="M7" data-vol="150000000" data-vas="22500000" data-sai="1000000" data-pl="100000" data-dd="5" data-nc="10">Dava Azmy Muzaky (M7)</option>
+                    <option value="Ega Angga Resta" data-vin="M10" data-vol="150000000" data-vas="22500000" data-sai="1000000" data-pl="100000" data-dd="7" data-nc="10">Ega Angga Resta (M10)</option>
+                    <option value="Gilang Nugraha" data-vin="M0" data-vol="70000000" data-vas="10500000" data-sai="600000" data-pl="50000" data-dd="3" data-nc="2">Gilang Nugraha (M0)</option>
+                    <option value="Jassen Marvel Wijaya" data-vin="M8" data-vol="150000000" data-vas="22500000" data-sai="1000000" data-pl="100000" data-dd="5" data-nc="10">Jassen Marvel Wijaya (M8)</option>
+                    <option value="Michelle Novelia Stephany" data-vin="M12+" data-vol="180000000" data-vas="27000000" data-sai="1500000" data-pl="100000" data-dd="7" data-nc="13">Michelle Novelia Stephany (M12+)</option>
+                    <option value="Muhammad Rifa" data-vin="M3" data-vol="90000000" data-vas="13500000" data-sai="600000" data-pl="50000" data-dd="5" data-nc="5">Muhammad Rifa (M3)</option>
+                    <option value="Ni Kadek Intan Ardani" data-vin="M8" data-vol="150000000" data-vas="22500000" data-sai="1000000" data-pl="100000" data-dd="7" data-nc="10">Ni Kadek Intan (M8)</option>
+                    <option value="Rahmat Akbar" data-vin="M12+" data-vol="250000000" data-vas="37500000" data-sai="1500000" data-pl="100000" data-dd="7" data-nc="15">Rahmat Akbar (M12+)</option>
+                    <option value="Yuli Seftiasari" data-vin="M3" data-vol="80000000" data-vas="12000000" data-sai="600000" data-pl="50000" data-dd="3" data-nc="5">Yuli Seftiasari (M3)</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <input type="number" id="rep-date" class="p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="Tgl (1-31)">
+                <input type="text" id="rep-vin" class="p-4 bg-slate-100 border rounded-2xl font-bold text-center" readonly placeholder="Vintage">
+            </div>
+
+            <div class="space-y-3">
+                <input type="number" id="in-nos" class="w-full p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="Volume (Rp)">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="in-vas" class="p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="VAS (Rp)">
+                    <input type="number" id="in-sai" class="p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="SAI (Rp)">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="in-pl" class="p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="Paylater (Rp)">
+                    <input type="number" id="in-dd" class="p-4 bg-slate-50 border rounded-2xl font-bold" placeholder="DD (Qty)">
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-2xl border space-y-2">
+                <p class="text-[9px] font-black text-center text-slate-400 uppercase">Input Unit NC</p>
+                <div class="grid grid-cols-4 gap-2">
+                    <input type="number" id="in-fn" class="p-2 border rounded-lg text-center font-bold text-xs" placeholder="FEL-N">
+                    <input type="number" id="in-fo" class="p-2 border rounded-lg text-center font-bold text-xs" placeholder="FEL-O">
+                    <input type="number" id="in-nn" class="p-2 border rounded-lg text-center font-bold text-xs" placeholder="Non-N">
+                    <input type="number" id="in-no" class="p-2 border rounded-lg text-center font-bold text-xs" placeholder="Non-O">
+                </div>
+            </div>
+
+            <button onclick="processData()" class="w-full hc-red text-white font-extrabold py-5 rounded-3xl shadow-lg uppercase text-sm">Hitung & Simpan</button>
+            <button onclick="resetData()" class="w-full text-slate-400 font-bold py-2 text-[10px] uppercase">Reset Data Bulan Ini</button>
+        </div>
+    </div>
+
+    <!-- VIEW 2: DASHBOARD -->
+    <div id="view-dashboard" class="hidden space-y-6 pb-20">
+        <div class="bg-white rounded-[2.5rem] p-8 card-shadow border">
+            <h2 id="res-name" class="text-2xl font-black text-slate-900 leading-tight">-</h2>
+            <p id="res-vin" class="text-[10px] font-bold text-slate-400 uppercase mb-6 tracking-widest"></p>
+
+            <section class="mb-8">
+                <h3 class="section-title">1. Akumulasi Target SA</h3>
+                <div id="target-sa-container" class="space-y-4"></div>
+            </section>
+
+            <section class="mb-8">
+                <h3 class="section-title">2. Scorecard Vintage</h3>
+                <div id="scorecard-vin-container" class="space-y-4"></div>
+            </section>
+
+            <section class="mb-6">
+                <h3 class="section-title">3. Estimasi Bonus</h3>
+                <div class="bg-slate-50 rounded-2xl p-5 border border-dashed border-slate-300">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="res-slab" class="px-3 py-1 rounded-lg text-[10px] font-black text-white">-</span>
+                        <span id="res-bonus" class="text-xl font-black text-green-600">Rp 0</span>
+                    </div>
+                    <div id="bonus-detail-list" class="mt-4 space-y-2 border-t pt-4 text-[10px]"></div>
+                </div>
+            </section>
+
+            <button onclick="sendWA()" class="w-full bg-green-500 text-white font-black py-4 rounded-2xl uppercase text-xs flex items-center justify-center gap-2">
+                Kirim Report WhatsApp
+            </button>
+        </div>
+        <button onclick="location.reload()" class="w-full bg-slate-200 text-slate-600 font-black py-4 rounded-2xl uppercase text-xs">Kembali</button>
+    </div>
+</div>
+
+<script>
+let dailyHistory = JSON.parse(localStorage.getItem('sa_reports')) || [];
+let lastData = null;
+
+const vinRules = {
+    'M0': { vol: 0, nc: 0, vas: 0, sai: 0 },
+    'M1': { vol: 10e6, nc: 1, vas: 2e6, sai: 199000 },
+    'M3': { vol: 45e6, nc: 3, vas: 5e6, sai: 199000 },
+    'M4': { vol: 55e6, nc: 4, vas: 7e6, sai: 299000 },
+    'M7': { vol: 85e6, nc: 7, vas: 11e6, sai: 399000 },
+    'M8': { vol: 100e6, nc: 7, vas: 12e6, sai: 399000 },
+    'M10': { vol: 100e6, nc: 7, vas: 12e6, sai: 499000 },
+    'M11': { vol: 100e6, nc: 7, vas: 12e6, sai: 499000 },
+    'M12+': { vol: 200e6, nc: 13, vas: 25e6, sai: 599000 }
+};
+
+const slabs = [
+    { min: 500e6, label: "PLATINUM", color: "#1e293b", cons: 2000000 },
+    { min: 400e6, label: "BLACK", color: "#475569", cons: 1500000 },
+    { min: 300e6, label: "GREEN", color: "#10b981", cons: 1000000 },
+    { min: 200e6, label: "YELLOW", color: "#f59e0b", cons: 500000 },
+    { min: 120e6, label: "RED", color: "#ef4444", cons: 0 },
+    { min: 0, label: "NO COLOR", color: "#94a3b8", cons: 0 }
+];
+
+const bonusRate = {
+    "NO COLOR": { nn: 100000, no: 40000, fn: 130000, fo: 55000 },
+    "RED":      { nn: 115000, no: 46000, fn: 149500, fo: 63250 },
+    "YELLOW":   { nn: 125000, no: 50000, fn: 162500, fo: 68750 },
+    "GREEN":    { nn: 150000, no: 60000, fn: 195000, fo: 82500 },
+    "BLACK":    { nn: 160000, no: 64000, fn: 208000, fo: 88000 },
+    "PLATINUM": { nn: 185000, no: 74000, fn: 240500, fo: 101750 }
+};
+
+function syncSA() {
+    const opt = document.getElementById('rep-name').selectedOptions[0];
+    document.getElementById('rep-vin').value = opt ? opt.dataset.vin : '';
+}
+
+function resetData() {
+    if(confirm("Hapus semua riwayat?")) { localStorage.removeItem('sa_reports'); location.reload(); }
+}
+
+function processData() {
+    const opt = document.getElementById('rep-name').selectedOptions[0];
+    if(!opt.value) return alert("Pilih SA!");
+
+    const input = {
+        name: opt.value,
+        nos: parseFloat(document.getElementById('in-nos').value)||0,
+        vas: parseFloat(document.getElementById('in-vas').value)||0,
+        sai: parseFloat(document.getElementById('in-sai').value)||0,
+        pl: parseFloat(document.getElementById('in-pl').value)||0,
+        dd: parseInt(document.getElementById('in-dd').value)||0,
+        fn: parseInt(document.getElementById('in-fn').value)||0,
+        fo: parseInt(document.getElementById('in-fo').value)||0,
+        nn: parseInt(document.getElementById('in-nn').value)||0,
+        no: parseInt(document.getElementById('in-no').value)||0
+    };
+    dailyHistory.push(input);
+    localStorage.setItem('sa_reports', JSON.stringify(dailyHistory));
+
+    const hist = dailyHistory.filter(i => i.name === input.name);
+    const d = {
+        name: input.name, vin: opt.dataset.vin,
+        nos: hist.reduce((s, i) => s + i.nos, 0),
+        vas: hist.reduce((s, i) => s + i.vas, 0),
+        sai: hist.reduce((s, i) => s + i.sai, 0),
+        pl: hist.reduce((s, i) => s + i.pl, 0),
+        dd: hist.reduce((s, i) => s + i.dd, 0),
+        fn: hist.reduce((s, i) => s + i.fn, 0),
+        fo: hist.reduce((s, i) => s + i.fo, 0),
+        nn: hist.reduce((s, i) => s + i.nn, 0),
+        no: hist.reduce((s, i) => s + i.no, 0),
+        tVol: parseFloat(opt.dataset.vol), tVas: parseFloat(opt.dataset.vas),
+        tSai: parseFloat(opt.dataset.sai), tPl: parseFloat(opt.dataset.pl),
+        tDd: parseInt(opt.dataset.dd), tNc: parseInt(opt.dataset.nc)
+    };
+
+    const totalNC = d.fn + d.nn;
+    const rule = vinRules[d.vin] || vinRules['M12+'];
+    const slab = slabs.find(s => d.nos >= s.min) || slabs[slabs.length-1];
+    const rate = bonusRate[slab.label];
+
+    // Bonus Logic
+    const bUnit = (d.fn * rate.fn) + (d.fo * rate.fo) + (d.nn * rate.nn) + (d.no * rate.no);
+    let bVas = d.vas * 0.04;
+    if (d.vas > 100e6) bVas += 5e6; else if (d.vas > 50e6) bVas += 3e6; else if (d.vas > 15e6) bVas += 5e5;
+    let bSai = d.sai * 0.07;
+    if (d.sai > 1.5e6) bSai += 3e5; else if (d.sai > 1e6) bSai += 1e5;
+    const bDd = d.dd * 4000;
+    const totalBonus = bUnit + bVas + bSai + bDd + slab.cons;
+
+    lastData = { ...d, totalNC, slab, totalBonus, bUnit, bVas, bSai, bDd };
+
+    // UI Render
+    document.getElementById('view-report').classList.add('hidden');
+    document.getElementById('view-dashboard').classList.remove('hidden');
+    document.getElementById('res-name').innerText = d.name;
+    document.getElementById('res-vin').innerText = "Vintage " + d.vin;
+    document.getElementById('res-slab').innerText = slab.label;
+    document.getElementById('res-slab').style.backgroundColor = slab.color;
+    document.getElementById('res-bonus').innerText = "Rp " + Math.round(totalBonus).toLocaleString('id-ID');
+
+    const prog = (v, t) => `<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-1"><div class="h-full bg-slate-900" style="width:${Math.min(100,(v/t)*100||0)}%"></div></div>`;
+    
+    document.getElementById('target-sa-container').innerHTML = [
+        { l: "Volume", v: d.nos, t: d.tVol }, { l: "NC", v: totalNC, t: d.tNc },
+        { l: "VAS", v: d.vas, t: d.tVas }, { l: "SAI", v: d.sai, t: d.tSai },
+        { l: "Paylater", v: d.pl, t: d.tPl }, { l: "DD", v: d.dd, t: d.tDd }
+    ].map(m => `<div><div class="flex justify-between text-[9px] font-bold uppercase"><span>${m.l}</span><span>${m.v.toLocaleString('id-ID')} / ${m.t.toLocaleString('id-ID')}</span></div>${prog(m.v, m.t)}</div>`).join('');
+
+    document.getElementById('scorecard-vin-container').innerHTML = [
+        { l: "Min. Volume", v: d.nos, t: rule.vol }, { l: "Min. NC", v: totalNC, t: rule.nc },
+        { l: "Min. VAS", v: d.vas, t: rule.vas }, { l: "Min. SAI", v: d.sai, t: rule.sai }
+    ].map(m => `<div class="flex justify-between items-center bg-white border p-3 rounded-xl"><div class="text-[8px] font-black uppercase text-slate-400">${m.l}</div><div class="text-[10px] font-bold ${m.v >= m.t ? 'text-green-600':'text-red-500'}">${m.v >= m.t ? 'LULUS':'MINUS'}</div></div>`).join('');
+
+    document.getElementById('bonus-detail-list').innerHTML = `
+        <div class="flex justify-between"><span>Bonus Unit</span><b>Rp ${bUnit.toLocaleString('id-ID')}</b></div>
+        <div class="flex justify-between"><span>Bonus VAS (4%+)</span><b>Rp ${Math.round(bVas).toLocaleString('id-ID')}</b></div>
+        <div class="flex justify-between"><span>Bonus SAI (7%+)</span><b>Rp ${Math.round(bSai).toLocaleString('id-ID')}</b></div>
+        <div class="flex justify-between"><span>Bonus DD</span><b>Rp ${bDd.toLocaleString('id-ID')}</b></div>
+        <div class="flex justify-between"><span>Konsistensi Slab</span><b>Rp ${slab.cons.toLocaleString('id-ID')}</b></div>
+    `;
+}
+
+function sendWA() {
+    const d = lastData;
+    const msg = `*DAILY REPORT PERFORMANCE*%0A---------------------------%0A*SA:* ${d.name}%0A*Slab:* ${d.slab.label}%0A%0A*CAPAIAN AKUMULASI:*%0A- Vol: Rp ${d.nos.toLocaleString('id-ID')}%0A- NC: ${d.totalNC} Unit%0A- VAS: Rp ${d.vas.toLocaleString('id-ID')}%0A- SAI: Rp ${d.sai.toLocaleString('id-ID')}%0A%0A*ESTIMASI BONUS: Rp ${Math.round(d.totalBonus).toLocaleString('id-ID')}*%0A---------------------------`;
+    window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
